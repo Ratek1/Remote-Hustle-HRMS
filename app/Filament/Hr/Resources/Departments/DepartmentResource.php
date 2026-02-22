@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Filament\Hr\Resources\Departments;
+
+use App\Filament\Hr\Resources\Departments\Pages\CreateDepartment;
+use App\Filament\Hr\Resources\Departments\Pages\EditDepartment;
+use App\Filament\Hr\Resources\Departments\Pages\ListDepartments;
+use App\Filament\Hr\Resources\Departments\Schemas\DepartmentForm;
+use App\Filament\Hr\Resources\Departments\Tables\DepartmentsTable;
+use App\Models\Department;
+use BackedEnum;
+use UnitEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+
+class DepartmentResource extends Resource
+{
+    protected static ?string $model = Department::class;
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::BuildingOffice2;
+    protected static string|UnitEnum|null $navigationGroup = 'HR';
+     protected static ? int $navigationSort = 8;
+
+    protected static ?string $recordTitleAttribute = 'Department';
+
+    public static function form(Schema $schema): Schema
+    {
+        return DepartmentForm::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return DepartmentsTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListDepartments::route('/'),
+            'create' => CreateDepartment::route('/create'),
+            'edit' => EditDepartment::route('/{record}/edit'),
+        ];
+    }
+}
