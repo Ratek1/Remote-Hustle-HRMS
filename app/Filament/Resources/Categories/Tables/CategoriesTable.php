@@ -25,7 +25,8 @@ class CategoriesTable
                 // Slug
                 TextColumn::make('slug')
                     ->label('Slug')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 // Active status
                 ToggleColumn::make('is_active')

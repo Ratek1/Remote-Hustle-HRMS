@@ -22,6 +22,7 @@ class TrainingsTable
                     ->colors([
                         'warning' => 'pending',
                         'success' => 'completed',
+                        
                     ]),
             ])
             ->recordActions([

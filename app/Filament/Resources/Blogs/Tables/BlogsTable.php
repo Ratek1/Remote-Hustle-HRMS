@@ -19,11 +19,13 @@ class BlogsTable
                 ImageColumn::make('thumbnail')
                     ->label('Thumbnail')
                     ->imageHeight(50)
-                    ->circular(),
+                    ->circular()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('title')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('creator.name')
                     ->label('Created By')

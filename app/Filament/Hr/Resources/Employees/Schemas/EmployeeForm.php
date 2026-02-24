@@ -17,6 +17,7 @@ class EmployeeForm
                 TextInput::make('first_name')
                     ->required()
                     ->maxLength(50),
+                    
 
                 TextInput::make('last_name')
                     ->required()

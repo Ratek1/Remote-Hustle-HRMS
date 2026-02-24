@@ -15,7 +15,7 @@ class LoansTable
     {
         return $table
             ->columns([
-                TextColumn::make('employee.first_name')->label('Employee'),
+                TextColumn::make('employee.first_name')->label('Employee')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('loan_amount')->label('Loan Amount'),
                 TextColumn::make('repayment_period')->label('Months'),
                 TextColumn::make('monthly_deduction')->label('Monthly Deduction'),

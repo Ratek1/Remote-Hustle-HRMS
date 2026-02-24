@@ -9,6 +9,7 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
+use App\Filament\Widgets\BlogPostsChart;
 use Filament\Support\Colors\Color;
 
 // Default Laravel middleware
@@ -45,6 +46,7 @@ class AdminPanelProvider extends PanelProvider
                 \Filament\Widgets\AccountWidget::class,
                 \Filament\Widgets\FilamentInfoWidget::class,
                   \App\Filament\Widgets\AdminStatsOverview::class,
+                    \App\Filament\Widgets\BlogPostsChart::class,
             ])
             ->middleware([
                 EncryptCookies::class,
